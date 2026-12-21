@@ -171,7 +171,6 @@ for (const filename of await jsonFiles('content/texts')) {
     }
   }
 }
-for (const language of ['ca', 'es', 'en']) translations[language]['contact.email.value'] = pages.contact.contactEmail;
 // Catch accidentally removed UI labels before a broken site can be published.
 for (const file of ['index.html', 'biografia.html', 'catalogue.html', 'recordings.html', 'premsa.html', 'contact.html', 'js/components.js']) {
   const html = await fs.readFile(path.join(root, file), 'utf8');
@@ -190,17 +189,14 @@ await fs.mkdir(dist, { recursive: true });
 for (const [file, slug] of Object.entries({ 'index.html': 'home', 'biografia.html': 'biography', 'contact.html': 'contact', 'catalogue.html': 'catalogue', 'premsa.html': 'press' })) {
   let html = await fs.readFile(path.join(root, file), 'utf8');
   const page = pages[slug];
-  let body = await fs.readFile(path.join(root, `templates/pages/${slug}.njk`), 'utf8');
+  const template = `pages/${slug}.njk`;
+  let body = slug === 'contact' ? templates.render(template, page) : await fs.readFile(path.join(root, 'templates', template), 'utf8');
   if (slug === 'biography') {
     body = body.replace(/<article class="bio bio-(short|long) lang-block" lang="(ca|es|en)">[\s\S]*?<\/article>/g, (_match, mode, language) => {
       const version = mode === 'short' ? page.short : page.full;
       const blocks = version[language]?.length ? version[language] : version.ca;
       return `<article class="bio bio-${mode} lang-block" lang="${language}">${blocks.map(block => `<section class="bio-block">${richText(block.body)}</section>`).join('<div class="text-divider"></div>')}</article>`;
     });
-  }
-  if (slug === 'contact') {
-    body = body.replaceAll('mqoliu@gmail.com', esc(page.contactEmail)).replace('src="img/contacte.jpg"', `src="${esc(page.image)}"`);
-    html = html.replaceAll('mqoliu@gmail.com', page.contactEmail);
   }
   if (slug === 'home') {
     const testimonials = (page.additionalTestimonials || []).map(item => {
