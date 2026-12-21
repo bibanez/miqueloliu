@@ -954,6 +954,7 @@ collections:
       - label: Portada quadrada (màxim 10 MB)
         name: cover
         widget: image
+        hint: Pugeu o trieu la portada des d’aquest camp. Si la imatge de la galeria apareix com a «Esborrany» i es veu grisa, torneu a pujar el fitxer des d’aquí. Deseu l’enregistrament i comproveu la vista prèvia abans de publicar.
         media_folder: /uploads/recordings
         public_folder: /uploads/recordings
         media_library:

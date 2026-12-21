@@ -124,6 +124,7 @@
   const recordingPreview = (props, data) => h('div', {},
     data.archived && h('p', { className: 'cms-preview-notice' }, 'Enregistrament arxivat: no apareixerà a la pàgina pública.'),
     picture(props, data.cover, data.release || data.title || 'Portada'),
+    !data.cover && h('p', { className: 'cms-preview-notice' }, 'Afegiu la imatge des del camp «Portada quadrada» per veure-la aquí.'),
     h('h2', {}, data.title), h('p', {}, data.year),
     h('p', {}, data.release), h('p', {}, data.performers),
     data.spotifyUrl && h('p', {}, link(data.spotifyUrl, 'Escoltar a Spotify')));
