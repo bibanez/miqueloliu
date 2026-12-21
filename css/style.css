@@ -1673,6 +1673,8 @@ html[lang="en"] .press-item-title .lang-block[lang="en"] {
 }
 
 .contact-email-link {
+  min-width: 0;
+  overflow-wrap: anywhere;
   font-size: 1.05rem;
   font-weight: 500;
   color: var(--color-text);
@@ -1759,10 +1761,6 @@ html[lang="en"] .press-item-title .lang-block[lang="en"] {
   font-weight: 500;
 }
 
-.contact-form {
-  max-width: 100%;
-}
-
 @media (max-width: 600px) {
   .bio-toggle-container { gap: 1.5rem; }
 
@@ -1837,27 +1835,6 @@ html[lang="en"] .press-item-title .lang-block[lang="en"] {
 
 .submit-btn:hover {
   background-color: #756045;
-}
-
-.form-notice {
-  font-size: 0.8rem;
-  color: var(--color-text-light);
-  margin-top: 0.75rem;
-  margin-bottom: 0;
-  text-align: left;
-}
-
-.form-status {
-  font-size: 0.85rem;
-  color: var(--color-accent);
-  margin-top: 0.75rem;
-  text-align: left;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-
-.form-status.show {
-  opacity: 1;
 }
 
 /* --- Loading / Empty States --- */
