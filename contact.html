@@ -40,8 +40,8 @@
           <div class="contact-section">
             <p class="contact-label" data-i18n="contact.email.label"></p>
             <div class="email-box">
-              <a href="mailto:mqoliu@gmail.com" class="contact-email-link">mqoliu@gmail.com</a>
-              <button type="button" id="copy-email-btn" class="copy-btn" aria-label="Copy email address">
+              <a href="mailto:miqueloliu@miqueloliu.com" class="contact-email-link">miqueloliu@miqueloliu.com</a>
+              <button type="button" id="copy-email-btn" class="copy-btn">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
                 <span id="copy-btn-text" data-i18n="contact.copy.button"></span>
               </button>
@@ -57,37 +57,6 @@
 
         </section>
 
-        <div class="text-divider" aria-hidden="true"></div>
-
-        <!-- Interactive Contact Form Section -->
-        <section class="contact-block">
-          <h2 class="contact-block-title" data-i18n="contact.form.title"></h2>
-          
-          <form id="contact-form" class="contact-form" action="#" method="post">
-            <div class="form-group">
-              <label for="contact-subject" data-i18n="contact.form.subject"></label>
-              <select id="contact-subject" name="subject" required>
-                <option value="" disabled selected data-i18n="contact.form.subject.select"></option>
-                <option value="general" data-i18n="contact.form.subject.general"></option>
-                <option value="score" data-i18n="contact.form.subject.score"></option>
-                <option value="commission" data-i18n="contact.form.subject.commission"></option>
-                <option value="other" data-i18n="contact.form.subject.other"></option>
-              </select>
-            </div>
-
-            <div class="form-group">
-              <label for="contact-message" data-i18n="contact.form.message"></label>
-              <textarea id="contact-message" name="message" rows="5" required data-i18n-placeholder="contact.form.message.placeholder"></textarea>
-            </div>
-
-            <button type="submit" class="submit-btn">
-              <span data-i18n="contact.form.send"></span>
-            </button>
-            
-            <p class="form-notice" data-i18n="contact.form.notice"></p>
-            <div id="form-status" class="form-status" aria-live="polite"></div>
-          </form>
-        </section>
         </div>
       </div>
     </div>
@@ -104,12 +73,11 @@
       contact: () => {
         const copyBtn = document.getElementById('copy-email-btn');
         const copyToast = document.getElementById('copy-toast');
-        const contactForm = document.getElementById('contact-form');
-        const formStatus = document.getElementById('form-status');
+        const emailLink = document.querySelector('.contact-email-link');
 
-        if (copyBtn) {
+        if (copyBtn && emailLink) {
           copyBtn.addEventListener('click', async () => {
-            const email = 'mqoliu@gmail.com';
+            const email = emailLink.textContent.trim();
             try {
               if (navigator.clipboard && navigator.clipboard.writeText) {
                 await navigator.clipboard.writeText(email);
@@ -130,27 +98,6 @@
               }
             } catch (err) {
               console.error('Copy failed', err);
-            }
-          });
-        }
-
-        if (contactForm) {
-          contactForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const subjectSelect = document.getElementById('contact-subject');
-            const subjectText = subjectSelect.options[subjectSelect.selectedIndex] ? subjectSelect.options[subjectSelect.selectedIndex].text : '';
-            const message = document.getElementById('contact-message').value.trim();
-
-            const mailSubject = encodeURIComponent(`[Miquel Oliu Web] ${subjectText}`);
-            const mailBody = encodeURIComponent(`Motiu: ${subjectText}\n\nMissatge:\n${message}`);
-
-            window.location.href = `mailto:mqoliu@gmail.com?subject=${mailSubject}&body=${mailBody}`;
-
-            if (formStatus) {
-              const currentLang = I18n.currentLang();
-              const successMsg = (TRANSLATIONS[currentLang] && TRANSLATIONS[currentLang]['contact.form.success']) || 'Thank you!';
-              formStatus.textContent = successMsg;
-              formStatus.classList.add('show');
             }
           });
         }

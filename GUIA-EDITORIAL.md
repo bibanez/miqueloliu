@@ -65,6 +65,12 @@ Per a **Llibre d’hores**, els camps de la fitxa principal corresponen al cicle
 
 Pugeu imatges, PDF o fitxers d’àudio als camps corresponents. El límit de pujada és de 10 MB per fitxer. Per a àudios més grans, enganxeu un enllaç HTTPS al fitxer allotjat externament. Els fitxers pujats es desen a `/uploads/`; no elimineu un fitxer que encara aparegui en alguna pàgina.
 
+### Portada d’un enregistrament
+
+1. Obriu o creeu la fitxa a **Enregistraments**. Al camp **Portada quadrada**, trieu una imatge existent o pugeu el fitxer original. Si a la galeria la imatge diu **Esborrany** i es veu grisa, torneu a pujar-la des del camp de la fitxa.
+2. Comproveu que la portada surt al panell de previsualització i premeu **Guardar** per desar la fitxa i la imatge en el mateix esborrany.
+3. Obriu **Comprovar Vista Prèvia** i reviseu la portada a la pàgina d’enregistraments. Quan es vegi bé, publiqueu la fitxa des del **Flux Editorial**.
+
 ## Recuperar un canvi
 
 Demaneu a l’administrador que reverteixi el canvi a GitHub. El següent desplegament de Netlify publicarà la versió corregida. Per recuperar immediatament tot el lloc, l’administrador pot recuperar el desplegament anterior a Netlify i al Worker de Cloudflare del domini públic i després corregir també el contingut del repositori.
