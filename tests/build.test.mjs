@@ -68,8 +68,8 @@ test('production emits the site and GitHub CMS without source documents or deplo
   const outputs = await fs.readdir(path.join(dir, 'dist'));
   for (const privateFile of ['content', 'documentacio', 'auth-worker', 'wrangler.jsonc', 'package.json', '.git']) assert.ok(!outputs.includes(privateFile));
   const contact = await read(dir, 'dist/contact.html');
-  assert.match(contact, /<textarea id="contact-message"/);
-  assert.match(contact, /<option value="general"/);
+  assert.match(contact, /href="mailto:miqueloliu@miqueloliu\.com"/);
+  assert.match(contact, /id="copy-email-btn"/);
   const admin = await read(dir, 'dist/admin/index.html');
   assert.match(admin, /decap-cms@3\.15\.1/);
   assert.match(admin, /randomUUID/);
@@ -127,7 +127,7 @@ test('an editor can create a new work and programme note without adding an HTML 
   assert.match(result.output, /Atribució invàlida/);
 });
 
-test('contact changes update the visible address, copy action, and email form', async t => {
+test('contact changes update the address shown, linked and copied', async t => {
   const dir = await fixture(t);
   const contact = JSON.parse(await read(dir, 'content/pages/contact.json'));
   contact.contactEmail = 'editor@example.com';
@@ -135,9 +135,29 @@ test('contact changes update the visible address, copy action, and email form', 
   const result = build(dir);
   assert.equal(result.status, 0, result.output);
   const page = await read(dir, 'dist/contact.html');
-  assert.match(page, /mailto:editor@example.com/);
-  assert.match(page, /const email = 'editor@example.com'/);
-  assert.doesNotMatch(page, /mqoliu@gmail.com/);
+  const emailLink = page.match(/<a href="mailto:([^"]+)" class="contact-email-link">([^<]+)<\/a>/);
+  assert.equal(emailLink?.[1], contact.contactEmail);
+  assert.equal(emailLink?.[2], contact.contactEmail);
+  assert.doesNotMatch(page, /<form\b|mqoliu@gmail\.com|miqueloliu@miqueloliu\.com/);
+
+  let copyAddress;
+  const copyButton = { addEventListener(type, listener) { if (type === 'click') copyAddress = listener; } };
+  const copyToast = { classList: { add() {} } };
+  let copied;
+  const script = page.match(/<script>\s*(const PageInit = [\s\S]*?)<\/script>/)[1];
+  vm.runInNewContext(`${script}\nPageInit.contact();`, {
+    document: {
+      getElementById: id => ({ 'copy-email-btn': copyButton, 'copy-toast': copyToast })[id],
+      querySelector: selector => selector === '.contact-email-link' ? { textContent: emailLink[2] } : null,
+    },
+    navigator: { clipboard: { async writeText(value) { copied = value; } } },
+    I18n: { currentLang: () => 'ca' },
+    TRANSLATIONS: { ca: { 'contact.copy.copied': 'Copiat al porta-retalls' } },
+    setTimeout() {},
+  });
+  await copyAddress();
+  assert.equal(copied, contact.contactEmail);
+  assert.equal(copyToast.textContent, 'Copiat al porta-retalls');
 });
 
 test('missing nested audio and unsafe asset paths fail before publication', async t => {

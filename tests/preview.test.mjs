@@ -120,11 +120,15 @@ test('press previews support external entries and source-language articles', () 
 });
 
 test('recording previews show release details, draft cover and archive status', () => {
+  const emptyDraft = preview('recordings', {}).render();
+  assert.match(text(emptyDraft), /Afegiu la imatge des del camp «Portada quadrada»/);
+  assert.equal(nodes(emptyDraft).some(node => node.tag === 'img'), false);
   const tree = preview('recordings', { archived: true, title: 'Obra', year: 2025, release: 'Disc', performers: 'Intèrpret',
     cover: '/uploads/recordings/new.jpg', spotifyUrl: 'https://open.spotify.com/album/example',
   }, () => 'blob:https://example.com/cover').render();
   assert.match(text(tree), /Obra2025DiscIntèrpret/);
   assert.match(text(tree), /Enregistrament arxivat/);
+  assert.doesNotMatch(text(tree), /Afegiu la imatge/);
   assert.equal(nodes(tree).find(node => node.tag === 'img').props.src, 'blob:https://example.com/cover');
   assert.equal(nodes(tree).find(node => node.tag === 'a').props.href, 'https://open.spotify.com/album/example');
 });
